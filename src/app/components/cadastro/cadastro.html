@@ -1,0 +1,60 @@
+<nz-card
+  [nzTitle]="isEdicao ? 'Editar usuário' : 'Informe os dados para cadastrar um novo usuário!'"
+>
+  <form (ngSubmit)="salvar()">
+    <nz-form-item>
+      <input nz-input placeholder="Nome: *" name="nome" [(ngModel)]="cliente.nome" required />
+    </nz-form-item>
+    <nz-form-item>
+      <input nz-input placeholder="Email: *" name="email" [(ngModel)]="cliente.email" required />
+    </nz-form-item>
+    <nz-form-item>
+      <input
+        nz-input
+        placeholder="CPF: *"
+        name="cpf"
+        [(ngModel)]="cliente.cpf"
+        maxlength="14"
+        required
+        mask="000.000.000-00"
+      />
+    </nz-form-item>
+    <nz-form-item>
+      <input
+        nz-input
+        placeholder="Data de Nascimento: *"
+        name="data"
+        [(ngModel)]="cliente.dataNascimento"
+        required
+        mask="00/00/0000"
+      />
+    </nz-form-item>
+    <nz-form-item>
+      <nz-select nzAllowClear nzPlaceHolder="UF" [(ngModel)]="cliente.uf" name="uf" (ngModelChange)="carregarMunicipios($event)">
+        <nz-option
+          *ngFor="let uf of estados"
+          [nzValue]="uf.sigla"
+          [nzLabel]="uf.sigla + ' - ' + uf.nome"
+        ></nz-option>
+      </nz-select>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-select nzAllowClear nzPlaceHolder="Municipios" [(ngModel)]="cliente.municipio" name="Municipios" >
+        <nz-option
+          *ngFor="let m of municipio"
+          [nzValue]="m.nome"
+          [nzLabel]="m.nome"
+        ></nz-option>
+      </nz-select>
+    </nz-form-item>
+
+
+    <div class="buttons">
+      <button nz-button nzType="primary" type="submit">
+        {{ isEdicao ? 'Atualizar' : 'Salvar' }}
+      </button>
+      <button nz-button nzType="primary" nzDanger type="button" (click)="limpar()">Limpar</button>
+    </div>
+  </form>
+</nz-card>

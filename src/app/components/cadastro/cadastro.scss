@@ -1,0 +1,45 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+nz-card {
+  width: 60%;
+}
+
+::ng-deep .ant-card-head-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #001529;
+}
+
+
+nz-card input {
+  background-color: #f0f2f5;
+  height: 6vh;
+}
+
+nz-card input::placeholder {
+  color: #001529;
+}
+
+nz-select {
+  width: 100%;
+}
+
+nz-option {
+width: 100%;
+}
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button{
+  height: 6vh;
+  width: 10%;
+  font-weight: 600;
+}

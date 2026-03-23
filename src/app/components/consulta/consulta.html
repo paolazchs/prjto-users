@@ -1,0 +1,42 @@
+<nz-card nzTitle="Consulte pesquisando por seus usuários" [nzExtra]="extraTemplate">
+  <ng-template #extraTemplate class="buttons">
+    <button type="submit" nz-button nzType="primary" (click)="carregarClientes()">Pesquisar</button>
+  </ng-template>
+
+  <form>
+    <nz-form-item>
+      <input nz-input placeholder="Digite o nome do usuário: " name="nome" [(ngModel)]="nomePesquisado" required />
+    </nz-form-item>
+  </form>
+
+  <nz-table [nzShowPagination]="false">
+    <thead>
+      <tr>
+        <th>Id:</th>
+        <th>Nome:</th>
+        <th>Email:</th>
+        <th>CPF:</th>
+        <th>Data Nascimento:</th>
+        <th scope="col" nzWidth="130px">Ações:</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let cliente of listaClientes">
+        <td> {{ cliente.id }} </td>
+        <td> {{ cliente.nome }} </td>
+        <td> {{ cliente.email }} </td>
+        <td> {{ cliente.cpf }} </td>
+        <td> {{ cliente.dataNascimento }} </td>
+        <td>
+          <button nz-button nzType="link" (click)="editarCliente(cliente)">
+            <span nz-icon nzType="edit"></span>
+          </button>
+          <button nz-button nzType="link" nzDanger (click)="excluirCliente(cliente)">
+            <span nz-icon nzType="delete"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>
